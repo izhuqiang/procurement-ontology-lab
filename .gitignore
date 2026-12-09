@@ -1,0 +1,13 @@
+var/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.egg-info/
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+test-results/
+playwright-report/

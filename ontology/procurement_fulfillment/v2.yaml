@@ -1,0 +1,21 @@
+ontology: procurement_fulfillment
+version: v2
+definition_schema: 1
+evaluator_revision: fulfillment_1
+entities: [Supplier, PurchaseOrder, OrderLine, ReceiptLine]
+relations:
+  - {from: PurchaseOrder, field: supplier_code, to: Supplier}
+  - {from: OrderLine, field: order_no, to: PurchaseOrder}
+  - {from: ReceiptLine, field: order_line_id, to: OrderLine}
+concepts:
+  outstanding_quantity: {evaluator: ordered_minus_posted_receipts}
+  overdue_for_followup:
+    evaluator: open_line_with_balance_after_deadline
+    date_basis: promised_delivery_date
+    grace_calendar_days: 2
+actions:
+  create_followup_draft:
+    subject: OrderLine
+    permission: procurement.followup.write
+    requires: overdue_for_followup
+    human_confirmation: true
